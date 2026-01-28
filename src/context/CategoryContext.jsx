@@ -5,21 +5,20 @@ const CategoryContext = createContext()
 export const useCategory = () => useContext(CategoryContext)
 
 export const CategoryProvider = ({ children }) => {
-  const [categories, setCategories] = useState([
-    { id: 1, name: "Noodles" },
-    { id: 2, name: "Rice" },
-    { id: 3, name: "Instant Food" },
-  ])
+  const [categories, setCategories] = useState([])
 
+//add calegory
   const addCategory = (name) => {
     setCategories([...categories, { id: Date.now(), name }])
   }
 
+// delete category
   const deleteCategory = (id) => {
     setCategories(categories.filter((c) => c.id !== id))
   }
-
-    const updateCategory = (id, newName) => {
+  
+// updating the category
+  const updateCategory = (id, newName) => {
     setCategories(
       categories.map((c) =>
         c.id === id ? { ...c, name: newName } : c
@@ -28,7 +27,9 @@ export const CategoryProvider = ({ children }) => {
   }
 
   return (
-    <CategoryContext.Provider value={{ categories, addCategory, deleteCategory, updateCategory }}>
+    <CategoryContext.Provider
+      value={{ categories, addCategory, deleteCategory, updateCategory }}
+    >
       {children}
     </CategoryContext.Provider>
   )
