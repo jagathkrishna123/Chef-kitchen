@@ -13,7 +13,9 @@ const AdminLayout = () => {
         <main className="p-6 overflow-auto">
           <Outlet />
         </main>
+       
       </div>
+      
     </div>
   )
 }

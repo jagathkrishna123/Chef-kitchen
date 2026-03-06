@@ -1,9 +1,10 @@
 import { useState } from "react"
 import { useCategory } from "../context/CategoryContext"
+import { useProduct } from "../context/ProductContext"
 
 const Categories = () => {
-  const { categories, addCategory, deleteCategory, updateCategory } =
-    useCategory()
+  const { categories, addCategory, deleteCategory, updateCategory } = useCategory()
+  const { products } = useProduct()
 
   const [isOpen, setIsOpen] = useState(false)
   const [mode, setMode] = useState("add") // add | edit
@@ -67,33 +68,40 @@ const Categories = () => {
               <th className="p-3">Actions</th>
             </tr>
           </thead>
-          <tbody>
-            {categories.map((cat) => (
-              <tr key={cat.id} className="border-t">
-                <td className="p-3">{cat.name}</td>
-                <td className="p-3">0</td>
-                <td className="p-3">0</td>
-                <td className="p-3 space-x-3">
-                  <button
-                    onClick={() => openEdit(cat)}
-                    className="text-blue-600"
-                  >
-                    Edit
-                  </button>
-                  <button
-                    onClick={() => deleteCategory(cat.id)}
-                    className="text-red-600"
-                  >
-                    Delete
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
+         <tbody>
+  {categories.map((cat) => {
+    const productCount = products.filter(
+      (p) => p.category === cat.name
+    ).length
+
+    return (
+      <tr key={cat.id} className="border-t">
+        <td className="p-3">{cat.name}</td>
+        <td className="p-3">{productCount}</td>
+        <td className="p-3">0</td>
+        <td className="p-3 space-x-3">
+          <button
+            onClick={() => openEdit(cat)}
+            className="text-blue-600"
+          >
+            Edit
+          </button>
+          <button
+            onClick={() => deleteCategory(cat.id)}
+            className="text-red-600"
+          >
+            Delete
+          </button>
+        </td>
+      </tr>
+    )
+  })}
+</tbody>
+
         </table>
       </div>
 
-      {/* Modal */}
+      {/* Modal  form -----------------------*/}
       {isOpen && (
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
           <form
